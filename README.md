@@ -1,10 +1,10 @@
 <div align="center">
 
-# 💧 AquaSetu-AI
+# 💧 AquaSetu AI
 
-### *Groundwater Intelligence & Potability Decision-Support System*
+### *An Intelligent Platform for Groundwater Prediction, Water Quality Assessment and Geospatial Water Resource Management*
 
-An integrated geospatial intelligence and machine learning platform engineered to assess groundwater depletion, forecast aquifer table depths, evaluate drinking water potability against national standards, and execute directed road network pathfinding for emergency water distribution.
+An integrated geospatial intelligence and machine learning platform engineered to forecast aquifer table depths, evaluate drinking water potability against national standards, index statewide monitoring wells, and execute directed road network pathfinding for emergency water distribution.
 
 <br />
 
@@ -16,13 +16,13 @@ An integrated geospatial intelligence and machine learning platform engineered t
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
 ![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-1.6.1-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)
 ![XGBoost](https://img.shields.io/badge/XGBoost-2.0%2B-EB5424?style=for-the-badge&logo=xgboost&logoColor=white)
-![NetworkX](https://img.shields.io/badge/NetworkX-3.2%2B-blue?style=for-the-badge)
+![NetworkX](https://img.shields.io/badge/NetworkX-3.2%2B-00599C?style=for-the-badge)
 ![Leaflet](https://img.shields.io/badge/Leaflet-1.9-199900?style=for-the-badge&logo=leaflet&logoColor=white)
 ![Status](https://img.shields.io/badge/Status-Completed-success?style=for-the-badge)
 
 <br />
 
-[Quick Links](#quick-links) • [Project Overview](#project-overview) • [Core Modules](#core-modules) • [Main Features](#main-features) • [Tech Stack](#technology-stack) • [System Architecture](#system-architecture) • [Project Structure](#project-structure) • [Installation & Setup](#installation-and-setup) • [API Documentation](#api-documentation) • [Screenshots](#screenshots) • [Contributors](#contributors) • [Future Scope](#future-scope) • [License](#license)
+[Quick Links](#quick-links) • [Project Overview](#project-overview) • [Core Modules](#core-modules) • [Application Features](#application-features) • [Technology Stack](#technology-stack) • [Datasets & Data Provenance](#datasets-and-data-provenance) • [System Architecture](#system-architecture) • [Model Results & Benchmarks](#model-results-and-benchmarks) • [Project Structure](#project-structure) • [Installation and Setup](#installation-and-setup) • [API Documentation](#api-documentation) • [Screenshots](#screenshots) • [Deployment Status](#deployment-status) • [Team Contributions](#team-contributions) • [Limitations & Future Scope](#limitations-and-future-scope) • [License](#license)
 
 ---
 
@@ -32,273 +32,314 @@ An integrated geospatial intelligence and machine learning platform engineered t
 ## 📌 Quick Links
 
 - **Repository**: [https://github.com/Ragini-telange/AquaGuard-AI.git](https://github.com/Ragini-telange/AquaGuard-AI.git)
-- **Interactive API Docs (Swagger UI)**: [http://localhost:8000/docs](http://localhost:8000/docs)
-- **ReDoc Documentation**: [http://localhost:8000/redoc](http://localhost:8000/redoc)
-- **System Health Endpoint**: [http://localhost:8000/api/v1/health](http://localhost:8000/api/v1/health)
-- **Frontend Dashboard**: [http://localhost:5173](http://localhost:5173)
-- **Setup Guide**: Jump to [Installation and Setup](#installation-and-setup)
-- **Architecture Flow**: Jump to [System Architecture](#system-architecture)
+- **Interactive API Documentation (Swagger UI)**: [http://localhost:8000/docs](http://localhost:8000/docs)
+- **Alternative API Reference (ReDoc)**: [http://localhost:8000/redoc](http://localhost:8000/redoc)
+- **Backend Health Diagnostic Endpoint**: [http://localhost:8000/api/v1/health](http://localhost:8000/api/v1/health)
+- **Frontend Web Dashboard**: [http://localhost:5173](http://localhost:5173)
+- **Local Setup Instructions**: Jump to [Installation and Setup](#installation-and-setup)
+- **Architecture Flowchart**: Jump to [System Architecture](#system-architecture)
 
 ---
 
 <a id="project-overview"></a>
 ## 🎯 Project Overview
 
-Groundwater depletion, erratic monsoon precipitation, and industrial or agricultural contamination represent urgent challenges for water resource managers and agrarian communities across Maharashtra, India. Decision-makers often lack unified tools to anticipate water table decline, inspect water potability before human consumption, locate functional monitoring wells, and coordinate ground distribution logistics.
+Groundwater depletion, erratic monsoon precipitation, and agricultural or industrial contamination present acute challenges for water resource planners and agrarian communities across Maharashtra, India. Decision-makers frequently lack unified, data-driven platforms to anticipate groundwater table decline, screen water potability before human consumption, locate operational monitoring stations, and plan emergency water logistics.
 
-**AquaGuard AI** solves this by unifying four specialized engineering domains into a single decision-support platform:
+**AquaSetu AI** addresses this challenge by integrating four specialized, empirical engineering modules into a single, cohesive full-stack web application:
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
-│                              AQUAGUARD AI PLATFORM                           │
+│                               AQUASETU AI PLATFORM                           │
 ├─────────────────────┬─────────────────────┬───────────────────┬──────────────┤
 │      MODULE 1       │      MODULE 2       │     MODULE 3      │   MODULE 4   │
 │  Groundwater Level  │    Water Quality    │   Nearest Well    │ Road Routing │
-│     Regression      │   Classification    │  Spatial Search   │ Pathfinding  │
+│     Prediction      │    Classification   │  Spatial Search   │ Optimization │
 │                     │                     │                   │              │
 │  KNN Regressor      │  XGBoost Classifier │  2D KDTree Index  │  6 Graph     │
-│  (k=7, Weighted)    │  + BIS IS 10500     │  + Haversine      │  Search      │
-│  Depth in m bgl     │  Potability Verdict │  4,381 Well Sites │  Algorithms  │
+│  (k=7, Weighted)    │  + BIS IS 10500     │  + Haversine      │  Pathfinding │
+│  Depth in m BGL     │  Potability Verdict │  4,381 Well Sites │  Algorithms  │
+│  Water Column (m)   │  Exceedance Audit   │  33 Districts     │  Pune OSM    │
 └─────────────────────┴─────────────────────┴───────────────────┴──────────────┘
 ```
 
-### How the Four Modules Work Together
+### How the Four Modules Interact
 
-1. **Hydrological Forecasting**: Environmental planners monitor well stations and forecast future depth to the groundwater table (`m bgl`) based on antecedent rainfall and autoregressive lag readings.
-2. **Potability Verification**: When extracting groundwater, water technicians input laboratory or on-site physicochemical parameters to evaluate whether the sample is safe for consumption and check compliance against Indian Standard limits.
-3. **Geospatial Discovery**: When local supply wells fail or run dry, the spatial search engine instantly discovers the nearest verified well stations across all 33 Maharashtra districts in sub-millisecond query time.
-4. **Logistics & Emergency Routing**: Supply tankers and maintenance vehicles leverage directed road network pathfinding on the 170,253-node Pune road network to plan optimal transport routes respecting one-way streets and real turn restrictions.
+1. **Hydrological Forecasting**: Environmental planners monitor well stations and forecast the future depth to the groundwater table in metres below ground level (`m BGL`) based on antecedent rainfall and autoregressive lag readings.
+2. **Potability Verification**: When extracting groundwater, technicians input laboratory or field physicochemical parameters to classify whether the sample is safe for consumption and check compliance against Indian Standard limits (BIS IS 10500:2012).
+3. **Geospatial Discovery**: When local wells run dry or fail quality standards, the spatial search engine instantly discovers the geographically nearest recorded well stations across all 33 Maharashtra districts in sub-millisecond query time.
+4. **Logistics & Emergency Routing**: Supply tankers and emergency maintenance crews leverage directed road network pathfinding on the 170,253-node Pune OpenStreetMap road network to compute optimal distribution routes respecting one-way streets and real turn restrictions.
 
 ---
 
 <a id="core-modules"></a>
 ## 🔬 Core Modules
 
-AquaGuard AI is structured into four domain modules developed through collaborative research:
+AquaSetu AI integrates four verified domain modules into one production application:
 
 ### 💧 Module 1: Groundwater Level Prediction
-*Developed by **Ragini Telange***
+*Lead: **Ragini Telange***
 
 - **Algorithm**: **$K$-Nearest Neighbors Regressor ($k=7$)** with distance-weighted interpolation (`weights='distance'`) encapsulated in a scikit-learn pipeline featuring median imputation, standard scaling, and one-hot categorical encoding.
-- **Target Variable**: Depth to water table in **metres below ground level ($\text{m bgl}$)**.
+- **Target Variable**: Depth to water table in **metres below ground level ($\text{m BGL}$)**.
   - **Hydrological Interpretation**: A **larger positive value** indicates a **deeper water table** (depleted aquifer, water is farther from the surface). A **smaller positive value** indicates a **shallower water table** (recharged aquifer, water is closer to the surface).
-  - **Effective Water Column**: Automatically calculated as $\text{Well Depth (m)} - \text{Predicted Water Level (m bgl)}$.
-- **Data Foundation**:
-  - Central Ground Water Board (CGWB) quarterly monitoring dataset (1970–2025, 631,973 clean records across 4,558 wells).
-  - High-resolution daily precipitation dataset (2021–2025, 121,904 readings across 658 stations in Maharashtra).
-  - Integrated Experiment B dataset: 65,738 chronologically aligned records (2021–2025) across 3,737 monitored well stations.
-- **16 Input Features (Strictly Past-Only to Prevent Data Leakage)**:
+  - **Effective Water Column**: Automatically calculated as:
+    $$\text{Effective Water Column (m)} = \text{Well Depth (m)} - \text{Predicted Water Level (m BGL)}$$
+- **Distinction Between Borewell Depth and Groundwater Level**:
+  - **Borewell / Well Depth ($\text{m}$)**: The total physical excavation depth of the well from the ground surface down to the base of the borehole. This is a static physical structure metric.
+  - **Groundwater Level ($\text{m BGL}$)**: The dynamic distance from the ground surface down to the equilibrium water surface in the aquifer.
+- **Important Physical Scope Limitation**:
+  > [!IMPORTANT]
+  > **Hydrogeological Advisory**: The model predicts **groundwater depth ($\text{m BGL}$)**, *not* total aquifer water volume, storage capacity, flow rate, or guaranteed borehole water yield/availability.
+- **16 Strict Past-Only Engineered Features (Preventing Data Leakage)**:
   - *Autoregressive Lags*: $\text{Lag}_1$ ($t-1$), $\text{Lag}_2$ ($t-2$), $\text{Lag}_4$ ($t-4 \approx 1\text{ year prior}$).
-  - *Past Rolling Statistics*: $\text{Past\_Rolling\_Mean}_3$, $\text{Past\_Rolling\_Std}_3$ (shifted by 1 period).
-  - *Antecedent Rainfall*: Cumulative district rainfall over preceding windows: $\text{Rain\_Prior\_30d}$, $\text{Rain\_Prior\_60d}$, $\text{Rain\_Prior\_90d}$, $\text{Rain\_Prior\_180d}$.
+  - *Past Rolling Statistics*: $\text{Past\_Rolling\_Mean}_3$, $\text{Past\_Rolling\_Std}_3$ (computed over past 3 periods, shifted by 1 period).
+  - *Antecedent Rainfall Accumulators*: Cumulative district precipitation: $\text{Rain\_Prior\_30d}$, $\text{Rain\_Prior\_60d}$, $\text{Rain\_Prior\_90d}$, $\text{Rain\_Prior\_180d}$.
   - *Cyclical Time Encoding*: $\text{Month\_Sin} = \sin(2\pi \cdot m / 12)$, $\text{Month\_Cos} = \cos(2\pi \cdot m / 12)$.
-  - *Metadata & Spatial Coordinates*: $\text{Well Depth (m)}$, $\text{Latitude}$, $\text{Longitude}$, $\text{Season}$, $\text{District Name}$.
-- **Verified Holdout Performance (2024–2025 Test Benchmark)**:
+  - *Geographical & Physical Features*: $\text{Well Depth (m)}$, $\text{Latitude}$, $\text{Longitude}$, $\text{Season}$, $\text{District Name}$.
+- **Dual Prediction Modes**:
+  1. **Historical Well Lookup Mode**: Select from 3,737 pre-indexed CGWB monitoring wells across Maharashtra to automatically retrieve actual past water table observations, autoregressive lag readings, and rainfall accumulators for a selected date.
+  2. **Custom Scenario Prediction Mode**: Input hypothetical hydrological variables (e.g., severe drought conditions, low prior rainfall, altered lag readings, custom well depths) to simulate water table response.
+  - *Data Integrity Safeguard*: Historical actual values and error metrics are strictly suppressed when no real ground observation exists for a custom date or scenario.
+- **Verified Benchmark Performance (Holdout Test 2024–2025)**:
   - **$R^2$ Score**: **0.7766**
   - **Root Mean Squared Error (RMSE)**: **1.9295 m**
   - **Mean Absolute Error (MAE)**: **1.3247 m**
-  - *TimeSeriesSplit 5-Fold Cross-Validation*: Mean $R^2 = 0.7110$, Mean $\text{RMSE} = 1.9066\text{ m}$ (Decisive winner across all expanding time-series folds).
-- **Dual Execution Modes**:
-  1. *Historical Well Lookup*: Select from 3,737 pre-indexed CGWB wells to retrieve actual lagged readings and antecedent rainfall.
-  2. *Custom Hydrological Scenario*: Evaluate custom or hypothetical water table scenarios.
-  - *Integrity Safeguard*: Historical actual values and prediction errors are strictly suppressed when no real ground observation exists for a custom date or scenario.
+  - *5-Fold TimeSeriesSplit Cross-Validation*: Mean $R^2 = 0.7110$, Mean $\text{RMSE} = 1.9066\text{ m}$ (Decisive winner across all expanding time-series folds).
 
 ---
 
 ### 🧪 Module 2: Water Quality Potability Classification
-*Developed by **Sakshi***
+*Lead: **Sakshi***
 
-- **Algorithm**: **XGBoost Classifier** trained on multi-parameter water chemistry samples.
-- **Classification Objective**: Binary prediction of drinking water suitability:
-  - **Class 0**: **Non-Potable** (Unsafe for direct human consumption).
-  - **Class 1**: **Potable** (Compliant with baseline drinking water safety metrics).
-- **11 Physicochemical Input Parameters**:
-  - pH, Electrical Conductivity (EC in $\mu\text{S/cm}$), Total Dissolved Solids (TDS in $\text{mg/L}$), Total Hardness ($\text{mg/L}$ as $\text{CaCO}_3$), Calcium ($\text{Ca}^{2+}$), Magnesium ($\text{Mg}^{2+}$), Chloride ($\text{Cl}^{-}$), Sulphate ($\text{SO}_4^{2-}$), Dissolved Iron ($\text{Fe}$), Bicarbonate ($\text{HCO}_3^{-}$), and Sodium ($\text{Na}^{+}$).
-- **Domain Fallback Estimation**:
-  - When laboratory TDS measurements are unavailable, the backend automatically computes:
+- **Algorithm**: **XGBoost Classifier** (`max_depth=4`, `learning_rate=0.1`, `n_estimators=100`) encapsulated in a pipeline with median imputation and standard scaling.
+- **Classification Objective**: Binary potability decision:
+  - **Class 0: Non-Potable** — Unsafe for drinking; violates acceptable physicochemical drinking water criteria.
+  - **Class 1: Potable** — Compliant with statutory drinking water safety parameters.
+- **11 Verified Physicochemical Input Parameters**:
+  1. **pH**: Potential of Hydrogen ($6.5 - 8.5$)
+  2. **Electrical Conductivity (EC)**: $\mu\text{S/cm}$ at 25°C
+  3. **Total Dissolved Solids (TDS)**: $\text{mg/L}$ ($\le 500\text{ mg/L}$)
+  4. **Total Hardness**: $\text{mg/L}$ as $\text{CaCO}_3$ ($\le 200\text{ mg/L}$)
+  5. **Calcium ($\text{Ca}^{2+}$)**: $\text{mg/L}$ ($\le 75\text{ mg/L}$)
+  6. **Magnesium ($\text{Mg}^{2+}$)**: $\text{mg/L}$ ($\le 30\text{ mg/L}$)
+  7. **Chloride ($\text{Cl}^{-}$)**: $\text{mg/L}$ ($\le 250\text{ mg/L}$)
+  8. **Sulphate ($\text{SO}_4^{2-}$)**: $\text{mg/L}$ ($\le 200\text{ mg/L}$)
+  9. **Dissolved Iron ($\text{Fe}$)**: $\text{mg/L}$ ($\le 1.0\text{ mg/L}$)
+  10. **Bicarbonate ($\text{HCO}_3^{-}$)**: $\text{mg/L}$
+  11. **Sodium ($\text{Na}^{+}$)**: $\text{mg/L}$
+- **Domain Fallback Ratio for Missing TDS**:
+  - When direct laboratory TDS measurements are omitted, the backend automatically estimates TDS using the verified hydrological conversion:
     $$\text{TDS} = 0.64 \times \text{Electrical Conductivity (EC)}$$
-- **Bureau of Indian Standards (BIS IS 10500:2012) Compliance Engine**:
-  - The system cross-references parameters against national permissible limits:
-    - $\text{pH}$: $6.5 - 8.5$
-    - $\text{TDS}$: $\le 500\text{ mg/L}$
-    - $\text{Total Hardness}$: $\le 200\text{ mg/L}$
-    - $\text{Calcium}$: $\le 75\text{ mg/L}$
-    - $\text{Magnesium}$: $\le 30\text{ mg/L}$
-    - $\text{Chloride}$: $\le 250\text{ mg/L}$
-    - $\text{Sulphate}$: $\le 200\text{ mg/L}$
-    - $\text{Dissolved Iron}$: $\le 1.0\text{ mg/L}$
-  - Generates an itemized audit of limit exceedances with explicit numeric deltas.
-- **Scientific Integrity & Regulatory Advisory**:
-  > [!IMPORTANT]
-  > **Official Advisory Notice**: Machine learning classifications reflect statistical modeling of physicochemical features against BIS IS 10500:2012 limits. Machine learning inferences do not guarantee biological potability and never substitute for certified microbiological, virological, and heavy-metal toxicological laboratory assays.
+- **Bureau of Indian Standards (BIS IS 10500:2012) Rule Engine**:
+  - The service executes an itemized rule check against statutory limits for 8 regulated parameters (pH, TDS, Hardness, Calcium, Magnesium, Chloride, Sulphate, Iron).
+  - Returns an itemized list of exceeded parameters with observed values, acceptable limits, and descriptions.
+- **Verified Evaluation Metrics**:
+  - **5-Fold Stratified Cross-Validation Accuracy**: **$98.81\% \pm 1.46\%$** ($0.9881$)
+  - **Holdout Test Accuracy**: **$100.0\%$** ($1.0$)
+  - **Holdout Test Precision**: **$100.0\%$** ($1.0$)
+  - **Holdout Test Recall (Potable & Non-Potable)**: **$100.0\%$** ($1.0$)
+  - **Holdout Test F1 Score**: **$100.0\%$** ($1.0$)
+- **Statutory Regulatory Advisory**:
+  > [!NOTE]
+  > **Advisory Notice**: Machine learning classifications reflect statistical modeling of physicochemical features against BIS IS 10500:2012 limits. Machine learning inferences do not guarantee microbiological purity and never substitute for certified microbiological, virological, and heavy-metal toxicological laboratory assays.
 
 ---
 
-### 📍 Module 3: Nearest Well Spatial Search
-*Developed by **Vedangi***
+### 📍 Module 3: Nearest Groundwater Well Search
+*Lead: **Vedangi***
 
-- **Geospatial Coverage**: **4,381 distinct groundwater well sites** spanning all **33 districts** of Maharashtra.
-- **Indexing Structure**: 2D **$k$-d Tree (`scipy.spatial.KDTree`)** built over geographic coordinates $(\text{Latitude}, \text{Longitude})$ enabling $< 1\text{ ms}$ candidate neighbor retrieval.
-- **Geodesic Distance**: Strict calculation using the spherical **Haversine formula** ($R = 6,371\text{ km}$):
+- **Spatial Indexing Algorithm**: 2D **$k$-d Tree (`scipy.spatial.KDTree`)** built over geographic coordinate pairs $(\text{Latitude}, \text{Longitude})$.
+- **Geographic Coverage**: **4,381 distinct groundwater monitoring locations** spanning all **33 administrative districts** of Maharashtra.
+- **Geodesic Distance Metric**: Spherical **Haversine formula** ($R = 6,371\text{ km}$):
   $$a = \sin^2\left(\frac{\Delta\phi}{2}\right) + \cos(\phi_1)\cos(\phi_2)\sin^2\left(\frac{\Delta\lambda}{2}\right), \quad d = 2R \cdot \text{atan2}(\sqrt{a}, \sqrt{1-a})$$
-- **District-Level Filtering**: Search globally across Maharashtra or restrict queries to specific administrative boundaries (e.g., Pune, Wardha, Solapur, Nagpur).
-- **Road Network Snapping**: Pune district wells are pre-snapped to their nearest OpenStreetMap road network node ID with recorded snap distances ($\text{m}$), providing a bridge into Module 4 routing.
+- **Spatial Filtering & Querying**:
+  - Query statewide by latitude and longitude to retrieve the $k$ nearest candidate stations in $< 1\text{ ms}$.
+  - Optional administrative district filter (e.g., restrict search to Pune, Wardha, Solapur, Nagpur).
+- **Road Network Snapping Integration**:
+  - Well locations located within Pune District (252 locations) are pre-snapped to their nearest OpenStreetMap road network node ID with recorded snap distances in metres (`snap_distance_m`), serving as the direct input bridge into Module 4 routing.
 
 ---
 
-### 🛣️ Module 4: Directed Road Network Pathfinding
-*Developed by **Vedangi***
+### 🛣️ Module 4: Pune Route Optimization
+*Lead: **Vedangi***
 
-- **Network Topology**: Directed OpenStreetMap road network of Pune District represented as a **NetworkX `MultiDiGraph`**.
+- **Network Topology**: Directed OpenStreetMap road network graph of Pune District represented as a **NetworkX `MultiDiGraph`**.
   - **Graph Scale**: **170,253 nodes** and **409,399 directed edges**.
-  - **Edge Weighting**: Real road segment lengths measured in metres ($\text{m}$).
-  - **One-Way Directed Flow**: Pathfinding strictly respects directional flow and turn restrictions.
+  - **Edge Weights**: Segment road length measured in metres ($\text{m}$).
+  - **Directional Constraints**: Strictly enforces one-way street directions and turn restrictions.
 - **Binary Graph Cache**:
-  - Raw XML GraphML (`199.50 MB`) is pre-parsed and serialized into a compressed binary joblib cache (`10.17 MB`), reducing backend cold-start load time from **28.6 seconds to 7.0 seconds** (4.1x speedup).
-- **Six Implemented Search Algorithms**:
-  1. **A\* Search**: Distance-optimal pathfinding combining accumulated edge cost $g(n)$ with Euclidean distance heuristic $h(n)$ to the destination node.
-  2. **Bidirectional Search**: Explores simultaneously from source (successors) and destination (predecessors), finding hop-optimal routes with significantly reduced node expansion.
-  3. **Breadth-First Search (BFS)**: Unweighted benchmark exploring uniformly level-by-level to guarantee the minimum number of road hops (edges).
-  4. **Greedy Best-First Search (GBFS)**: Heuristic-driven search prioritizing nodes solely by straight-line Euclidean distance to the target.
-  5. **Iterative Deepening DFS (IDDFS)**: Memory-efficient search combining DFS space complexity with BFS completeness by incrementally deepening depth bounds ($d \le 25$).
-  6. **Depth-First Search (DFS)**: Uninformed baseline exploring deep trajectories along the graph before backtracking.
-- **Benchmark Route Parity (Pair 1: Sarati Local Hop `12788595845` $\rightarrow$ `12788595830`)**:
-  - **A\* Distance**: **$227.06\text{ m}$** (5 edges, optimal road distance)
-  - **BFS Distance**: **$237.65\text{ m}$** (3 edges, minimum edge count)
-- **Geometry Generation**: Returns ordered $[\text{lat}, \text{lon}]$ coordinate pairs for interactive Leaflet polyline rendering.
+  - The raw XML GraphML (`199.50 MB`) is pre-parsed and serialized into a compressed binary joblib cache (`10.17 MB`, `backend/cache/pune_road_network_cached.joblib`), accelerating backend startup from **28.6 seconds to 7.0 seconds** (4.1x speedup).
+- **Six Search Algorithms Implemented**:
+  1. **A\* Search**: Distance-optimal pathfinding combining accumulated road cost $g(n)$ with Euclidean distance heuristic $h(n)$ to destination.
+  2. **Bidirectional Search**: Simultaneous exploration forward from source and backward from destination, yielding hop-optimal paths with drastically reduced node expansion.
+  3. **Breadth First Search (BFS)**: Unweighted benchmark exploring level-by-level to guarantee the minimal number of road segments (hops).
+  4. **Greedy Best First Search (GBFS)**: Purely heuristic-driven search expanding the node closest to the target in Euclidean space.
+  5. **Iterative Deepening DFS (IDDFS)**: Depth-bounded search combining DFS space efficiency with BFS completeness, iteratively searching up to `max_depth` (default: 25).
+  6. **Depth First Search (DFS)**: Uninformed baseline traversing deep branches before backtracking.
+- **Returned Route Comparison Metrics**:
+  - `total_distance_m`: Accumulated route distance in metres.
+  - `total_distance_km`: Route distance converted to kilometres.
+  - `edge_count`: Number of road segments traversed.
+  - `expanded_nodes`: Total graph nodes evaluated during search.
+  - `execution_time_ms`: Algorithm search latency in milliseconds.
+  - `route_node_ids`: Ordered sequence of road network node IDs.
+  - `route_geometry`: Ordered $[[\text{lat}, \text{lon}], \dots]$ coordinate pairs for interactive Leaflet polyline cartography.
 
 ---
 
-<a id="main-features"></a>
-## 🚀 Main Features
+<a id="application-features"></a>
+## 🖥️ Application Features
 
-| Icon | Feature | Technical Implementation | Module Owner |
-|:---:|:---|:---|:---:|
-| 📈 | **Groundwater Level Forecasting** | Distance-weighted KNN Regressor ($k=7$) evaluating 16 temporal, spatial, and antecedent rainfall features. Dual modes: Historical Lookup & Scenario Simulation. | **Ragini** |
-| 🪣 | **Effective Water Column Calculation** | Computes remaining usable aquifer column ($\text{Well Depth} - \text{Predicted Depth}$) in metres. | **Ragini** |
-| 🧪 | **Water Potability Classification** | XGBoost binary classifier (0 = Non-Potable, 1 = Potable) evaluating 11 chemical ion concentrations with class probability scores. | **Sakshi** |
-| ⚖️ | **BIS IS 10500:2012 Compliance** | Automated standards engine checking 8 critical water safety parameters against acceptable limits with itemized exceedance reports. | **Sakshi** |
-| ⚡ | **Automatic TDS Estimation** | Domain fallback estimating Total Dissolved Solids as $\text{TDS} = 0.64 \times \text{EC}$ when laboratory measurements are omitted. | **Sakshi** |
-| 📍 | **Statewide Well Discovery** | 2D $k\text{-d Tree}$ spatial search indexing 4,381 well locations across 33 Maharashtra districts with Haversine spherical distance sorting. | **Vedangi** |
-| 🗺️ | **Administrative District Filtering** | Query candidate wells statewide or isolate searches to specific districts (e.g., Pune, Wardha, Solapur). | **Vedangi** |
-| 🛣️ | **Pune Road Network Routing** | Directed pathfinding over 170,253 nodes and 409,399 OSM edges with 6 search algorithms (A\*, Bidirectional, BFS, GBFS, IDDFS, DFS). | **Vedangi** |
-| ⚡ | **Binary Graph Acceleration** | 10.17 MB compressed binary graph cache enabling 7.0-second cold start (4.1x faster than raw XML GraphML parsing). | **Vedangi** |
-| 🗺️ | **Interactive Leaflet Cartography** | Dynamic map viewports with custom SVG well markers, route polylines, start/destination pins, and tile caching. | **System** |
-| 🩺 | **System Health & Lifespan Loader** | FastAPI asynchronous lifespan pre-loading all models, datasets, and graph caches at startup with live status diagnostics. | **System** |
+AquaSetu AI features a responsive single-page frontend built with React 19, TypeScript, and Tailwind CSS v4, containing eight integrated viewports:
+
+| Viewport / Feature | Description | Implemented Details |
+|:---|:---|:---|
+| **Dashboard Overview** | Executive monitoring dashboard with real-time KPI metric cards, module overview cards, and system status indicators. | Displays 65,738 records, 3,737 monitored wells, 4,381 statewide locations, 170,253 road nodes, and live backend health diagnostic. |
+| **Maharashtra Map Intelligence** | Interactive statewide GIS choropleth and station visualization. | High-resolution 33-district SVG map of Maharashtra with color-coded potability status, sample counts, and verified monitoring stations. |
+| **Groundwater Regression View** | Dual-mode water table prediction interface. | Toggle between **Historical Well Lookup** (with pre-populated well metadata and past observations) and **Custom Scenario Simulation**; displays predicted depth ($\text{m BGL}$), effective water column ($\text{m}$), and 16-feature input vector. |
+| **Water Quality Classification View** | 11-parameter water potability testing panel. | Input forms for all 11 physicochemical ions, potability badge (Potable / Non-Potable), class probability gauge, automatic TDS estimation toggle, and itemized BIS IS 10500:2012 limit exceedance table. |
+| **Statewide Spatial Search View** | Coordinate-based nearest well finder on interactive Leaflet map. | Input latitude/longitude or click on map, select max results ($1 - 50$), optional district filter dropdown, displays nearest wells sorted by Haversine distance with Pune road snap node IDs. |
+| **Pune Road Network Routing View** | Directed road network logistics and pathfinding interface. | Select start node ID, destination node ID, algorithm (A\*, Bidirectional, BFS, GBFS, IDDFS, DFS), and IDDFS depth limit; renders interactive blue polyline on Leaflet map with complete latency and node expansion statistics. |
+| **Reports & Audits View** | Statutory and scientific data reports explorer. | Browse four verified technical audit reports (Groundwater Depth Audit, Potability Screening, Spatial Topology, Pune Road Routing) with quick print/export capabilities. |
+| **About & Specifications View** | Technical documentation and architectural specifications. | Complete mathematical formulations, model R² scores, data integrity commitments, and research citations. |
 
 ---
 
 <a id="technology-stack"></a>
 ## 🛠️ Technology Stack
 
+Only technologies actually utilized in the codebase are documented:
+
 ### Frontend
-- **Library**: [React 19.3](https://react.dev/) — Declarative component architecture
+- **Framework**: [React 19.3.1](https://react.dev/) — Declarative component architecture
 - **Language**: [TypeScript 5.x](https://www.typescriptlang.org/) — Strict static typing for API contracts and geospatial payloads
-- **Build Tool**: [Vite 8.3](https://vitejs.dev/) — Fast Hot Module Replacement (HMR) and optimized ES bundle generation
-- **Styling**: [Tailwind CSS v4](https://tailwindcss.com/) — Modern utility-first responsive styling
-- **Icons**: [Lucide React](https://lucide.dev/) — Consistent iconography across dashboard panels
-- **Mapping**: [Leaflet 1.9](https://leafletjs.com/) & [@types/leaflet](https://www.npmjs.com/package/@types/leaflet) — Interactive OpenStreetMap tile rendering, custom SVG marker layers, and polyline route paths
-- **Code Quality**: [Oxlint](https://oxc.rs/) — High-speed JavaScript/TypeScript linter
+- **Build Tool**: [Vite 8.3.6](https://vitejs.dev/) — Fast Hot Module Replacement (HMR) and optimized ES bundle generation
+- **Styling**: [Tailwind CSS v4.3.5](https://tailwindcss.com/) — Modern utility-first CSS framework
+- **Icons**: [Lucide React 1.77.0](https://lucide.dev/) — Clean iconography across dashboard panels
+- **Mapping**: [Leaflet 1.9.4](https://leafletjs.com/) & [@types/leaflet](https://www.npmjs.com/package/@types/leaflet) — Interactive OpenStreetMap tile rendering, custom SVG markers, and polyline route geometry
+- **Linter**: [Oxlint 1.90.0](https://oxc.rs/) — High-performance JavaScript/TypeScript linter
 
 ### Backend
-- **Framework**: [FastAPI 0.110+](https://fastapi.tiangolo.com/) — High-performance asynchronous Python REST API
-- **ASGI Server**: [Uvicorn 0.29+](https://www.uvicorn.org/) — Lightning-fast ASGI production web server
-- **Data Validation**: [Pydantic v2.7+](https://docs.pydantic.dev/) & [pydantic-settings](https://docs.pydantic.dev/latest/concepts/pydantic_settings/) — Strict request/response schema serialization and type safety
-- **Configuration**: [python-dotenv](https://github.com/motdotla/dotenv) — Environment variable management
+- **Framework**: [FastAPI 0.110+](https://fastapi.tiangolo.com/) — Asynchronous Python REST API framework
+- **ASGI Server**: [Uvicorn 0.29+](https://www.uvicorn.org/) — High-performance ASGI production server
+- **Validation**: [Pydantic v2.7+](https://docs.pydantic.dev/) & [pydantic-settings 2.2+](https://docs.pydantic.dev/latest/concepts/pydantic_settings/) — Strict request/response schema serialization and type safety
+- **Configuration**: [python-dotenv 1.0+](https://github.com/motdotla/dotenv) — Environment variable management
 
 ### Machine Learning & Data Processing
-- **Model Training & Evaluation**: [Scikit-Learn 1.6.1](https://scikit-learn.org/) — Strictly pinned for serialization compatibility with trained pipeline artifacts
+- **Model Training & Evaluation**: [Scikit-Learn 1.6.1](https://scikit-learn.org/) — *Strictly pinned for pipeline serialization compatibility*
 - **Gradient Boosting**: [XGBoost 2.0+](https://xgboost.readthedocs.io/) — Extreme Gradient Boosting for water potability classification
-- **Data Manipulation**: [Pandas 2.2+](https://pandas.pydata.org/) — In-memory tabular processing, time-series alignment, and lookup indexing
-- **Numerical Computing**: [NumPy 1.26+](https://numpy.org/) — Vectorized calculations, trigonometric cyclic encoding, and coordinate arrays
+- **Data Manipulation**: [Pandas 2.2+](https://pandas.pydata.org/) — Tabular data processing, time-series alignment, and lookup indexing
+- **Numerical Computing**: [NumPy 1.26+](https://numpy.org/) — Vectorized calculations and cyclical trigonometric encoding
 - **Spatial Indexing**: [SciPy 1.12+](https://scipy.org/) (`scipy.spatial.KDTree`) — Logarithmic-time nearest-neighbor coordinate spatial searches
 - **Model Serialization**: [Joblib 1.4+](https://joblib.readthedocs.io/) — Pipeline unpickling and compressed binary graph caching
 
-### Spatial Search, Routing & Network Graph
-- **Graph Framework**: [NetworkX 3.2+](https://networkx.org/) — Directed multigraph modeling (`MultiDiGraph`)
+### Spatial Search & Network Graph
+- **Graph Modeling**: [NetworkX 3.2+](https://networkx.org/) — Directed multigraph modeling (`MultiDiGraph`)
 - **Geographic Data**: [OpenStreetMap (OSM)](https://www.openstreetmap.org/) — Pune District road geometry (GraphML)
 - **Spherical Geodesy**: Custom vectorized Haversine distance implementation
 
-### Testing & Development
-- **Testing**: [Pytest 8.0+](https://docs.pytest.org/) & [HTTPX 0.27+](https://www.python-httpx.org/) — End-to-end API integration test suite
-- **Version Control**: [Git](https://git-scm.com/) & [GitHub](https://github.com/)
+### Testing
+- **Test Framework**: [Pytest 8.0+](https://docs.pytest.org/) & [HTTPX 0.27+](https://www.python-httpx.org/) — Automated API integration test suite
+
+---
+
+<a id="datasets-and-data-provenance"></a>
+## 📊 Datasets & Data Provenance
+
+All datasets used across the four modules are verified from the repository:
+
+| Dataset Filename | Module | Verified Records | Key Columns | Description of One Row | Original Source / Attribution |
+|:---|:---:|:---:|:---|:---|:---|
+| `experiment_B_groundwater_rainfall.csv` | Module 1 | 65,738 | `Well ID`, `District Name`, `Date`, `Water Level, m bgl`, `Well Depth, m`, `Lag_1`, `Lag_2`, `Lag_4`, `Past_Rolling_Mean_3`, `Past_Rolling_Std_3`, `Rain_Prior_30d`, `Rain_Prior_60d`, `Rain_Prior_90d`, `Rain_Prior_180d`, `Season`, `Latitude`, `Longitude` | One quarterly water table observation for a specific CGWB monitoring well merged with antecedent rainfall accumulators. | CGWB + IMD Precipitation Data (2021–2025) |
+| `cleaned_groundwater_level.csv` | Module 1 Research | 631,973 | `Well ID`, `District Name`, `Block Name`, `Village`, `Latitude`, `Longitude`, `Well Type`, `Well Depth, m`, `Date of Monitoring`, `Water Level, m bgl`, `Season` | One quarterly physical groundwater table depth reading from a verified observation well. | Central Ground Water Board (CGWB), Ministry of Jal Shakti (1970–2025) |
+| `cleaned_rainfall_daily.csv` | Module 1 Research | 121,904 | `Station Name`, `District`, `Date`, `Rainfall_mm`, `Latitude`, `Longitude` | One daily precipitation measurement recorded at a rainfall station in Maharashtra. | India Meteorological Department (IMD) / State Hydrology Project (2021–2025) |
+| `gwq_chemical_parameter_manual_cgwb_an_1961_2025.csv` | Module 2 | 634 | `Station`, `District`, `Potential of Hydrogen (pH)`, `Electric Conductivity (μS/cm)`, `Total Dissolved Solids (mg/L)`, `Total Hardness (mgCaCO3/L)`, `Calcium (mg/L)`, `Magnesium (mg/L)`, `Chloride (mg/L)`, `Sulphate (mg/L)`, `Iron(mg/L)`, `Bicarbonate (mg/L)`, `Sodium (mg/L)` | One comprehensive physicochemical laboratory water quality test sample. | Central Ground Water Board (CGWB) Chemical Quality Database (1961–2025) |
+| `maharashtra_simulated_water_quality.csv` | Module 2 Coverage | 165 | `State`, `District`, `Station`, `Latitude`, `Longitude`, 11 chemical ion columns, `Source` | Five simulated 11-parameter chemical water samples for each of Maharashtra's 33 districts for coverage testing. | Synthesized benchmark for statewide GIS coverage verification |
+| `groundwater_locations.csv` | Module 3 | 4,381 | `location_id`, `Latitude `, `Longitude `, `districts`, `blocks`, `villages`, `well_ids`, `num_well_ids` | One distinct geographic coordinate cluster representing one or more CGWB monitoring wells. | Central Ground Water Board (CGWB) Geo-Coordinates |
+| `pune_location_node_snap.csv` | Modules 3 & 4 | 252 | `location_id`, `Latitude`, `Longitude`, `districts`, `nearest_node_id`, `snap_distance_m`, `match_status` | One Pune well location cross-referenced to its nearest OpenStreetMap road network node ID with snap distance. | Derived via OSM Spatial Cross-Matching |
+| `pune_road_network.graphml` / `pune_road_network_cached.joblib` | Module 4 | 170,253 nodes, 409,399 edges | Node attributes: `x` (lon), `y` (lat); Edge attributes: `length` (m), `key`, directionality | One road intersection / waypoint (node) and one directed road segment (edge) in Pune District. | OpenStreetMap (OSM) via OSMnx Extraction |
 
 ---
 
 <a id="system-architecture"></a>
 ## 🏗️ System Architecture
 
+The following Mermaid diagram accurately illustrates the end-to-end dataflow from the React 19 user interface through FastAPI routers, business services, serialized models, datasets, and back to visual map/dashboard components:
+
 ```mermaid
 flowchart TD
-    subgraph ClientLayer["Frontend Client (React 19 + TypeScript + Vite)"]
-        UI["AquaGuard Web Interface\n(Port 5173)"]
-        Nav["Navigation Bar\n& Active Tab Router"]
+    subgraph Client["Frontend Client (React 19 + TypeScript + Vite - Port 5173)"]
+        UI["User Web Interface"]
+        Nav["Sidebar & Header Navigation"]
         
-        subgraph Viewports["Interactive Pages"]
-            DashPage["Dashboard Overview\n(System Metrics & KPI Cards)"]
-            RegPage["Regression Page\n(Lookup & Scenario Modes)"]
-            ClassPage["Classification Page\n(11 Physicochemical Inputs)"]
-            SpatialPage["Spatial Search Page\n(Leaflet Map & KDTree View)"]
-            RoutePage["Routing Page\n(6 Pathfinding Algos & Polyline)"]
+        subgraph Views["Application Viewports"]
+            DashView["Dashboard Overview\n(KPI Cards & Service Status)"]
+            RegView["Groundwater Regression View\n(Lookup & Scenario Modes)"]
+            ClassView["Water Quality View\n(11 Ion Inputs & Exceedance Table)"]
+            SpatialView["Spatial Search View\n(Leaflet Map & KDTree Nearest Wells)"]
+            RouteView["Route Optimization View\n(6 Pathfinding Algos & Polyline)"]
+            MapView["Maharashtra Map Intelligence\n(33-District Potability SVG)"]
+            ReportView["Reports & Audits View\n(4 State Water Audits)"]
         end
         
         UI --> Nav
-        Nav --> DashPage
-        Nav --> RegPage
-        Nav --> ClassPage
-        Nav --> SpatialPage
-        Nav --> RoutePage
+        Nav --> DashView
+        Nav --> RegView
+        Nav --> ClassView
+        Nav --> SpatialView
+        Nav --> RouteView
+        Nav --> MapView
+        Nav --> ReportView
     end
 
-    subgraph APILayer["Backend API Gateway (FastAPI + Pydantic v2 - Port 8000)"]
-        Router["/api/v1 Central API Router"]
-        HealthEndpoint["GET /api/v1/health\n(Service Status)"]
-        
-        RegEndpoint["POST /api/v1/predict/water-level\n(Ragini: Regression Router)"]
-        ClassEndpoint["POST /api/v1/classify/water-potability\n(Sakshi: Classification Router)"]
-        SpatialEndpoint["POST /api/v1/spatial/nearest-well\n(Vedangi: Spatial Router)"]
-        RouteEndpoint["POST /api/v1/routing/pune\n(Vedangi: Routing Router)"]
-        
-        Router --> HealthEndpoint
-        Router --> RegEndpoint
-        Router --> ClassEndpoint
-        Router --> SpatialEndpoint
-        Router --> RouteEndpoint
+    subgraph API["FastAPI Backend Gateway (Port 8000)"]
+        HealthEndpoint["GET /api/v1/health"]
+        RegPredictEndpoint["POST /api/v1/predict/water-level"]
+        RegWellsEndpoint["GET /api/v1/regression/wells"]
+        ClassEndpoint["POST /api/v1/classify/water-potability"]
+        ClassCoverageEndpoint["GET /api/v1/classification/district-coverage"]
+        SpatialEndpoint["POST /api/v1/spatial/nearest-well"]
+        SpatialDistrictsEndpoint["GET /api/v1/spatial/districts"]
+        RouteEndpoint["POST /api/v1/routing/pune"]
     end
 
-    subgraph ServiceLayer["Domain Services & Inference Engines"]
-        RegService["Regression Service\n• KNN Regressor (k=7)\n• 16 Engineered Features\n• Water Column Calculation"]
+    subgraph Services["Core Domain Services"]
+        RegService["Regression Service\n• KNN Regressor (k=7, distance-weighted)\n• Effective Water Column Calculation\n• 3,737 Indexed Wells"]
         ClassService["Classification Service\n• XGBoost Pipeline\n• BIS IS 10500:2012 Engine\n• TDS Fallback (0.64 * EC)"]
-        SpatialService["Spatial Service\n• 2D KDTree Index (<1ms)\n• Haversine Geodesic Sorting\n• District Candidate Masking"]
-        RouteService["Routing Service\n• A* Search (Distance-Optimal)\n• Bidirectional Search\n• BFS, GBFS, IDDFS, DFS"]
+        SpatialService["Spatial Service\n• 2D KDTree Index (<1ms)\n• Vectorized Haversine Trigonometry\n• 33-District Spatial Filtering"]
+        RouteService["Routing Service\n• NetworkX MultiDiGraph (170k Nodes)\n• A*, Bidirectional, BFS, GBFS, IDDFS, DFS\n• Directed One-Way Road Flow"]
     end
 
-    subgraph DataLayer["Storage, Datasets & Serialized Artifacts"]
-        RegModel[("KNN Model Pipeline\n.joblib Artifact")]
-        RegData[("Historical Feature DB\n65,738 CSV Records")]
-        
-        ClassModel[("XGBoost Model Pipeline\n.pkl Artifact")]
-        
-        SpatialData[("Statewide Well Coordinates\n4,381 Sites in 33 Districts")]
-        SnapData[("Pune Road Snaps\nNode Cross-Reference CSV")]
-        
-        GraphCache[("Binary Graph Cache\n170k Nodes / 409k Edges\npune_road_network_cached.joblib")]
+    subgraph DataArtifacts["Data Layer & Serialized Artifacts"]
+        RegModel[("best_model_experiment_b_\ngroundwater_rainfall.joblib")]
+        RegData[("experiment_B_\ngroundwater_rainfall.csv\n(65,738 Records)")]
+        ClassModel[("water_quality_model.pkl\n(XGBoost Pipeline)")]
+        SpatialData[("groundwater_locations.csv\n(4,381 Sites in 33 Districts)")]
+        SnapData[("pune_location_node_snap.csv\n(252 Pune Road Snaps)")]
+        GraphCache[("pune_road_network_cached.joblib\n(170,253 Nodes / 409,399 Edges)")]
     end
 
-    %% Client to API
-    RegPage -->|HTTP POST JSON| RegEndpoint
-    ClassPage -->|HTTP POST JSON| ClassEndpoint
-    SpatialPage -->|HTTP POST JSON| SpatialEndpoint
-    RoutePage -->|HTTP POST JSON| RouteEndpoint
-    DashPage -.->|GET Status| HealthEndpoint
+    %% Client View to API Connections
+    DashView -.->|GET Health| HealthEndpoint
+    RegView -->|POST Request JSON| RegPredictEndpoint
+    RegView -->|GET Wells & Districts| RegWellsEndpoint
+    ClassView -->|POST 11 Parameters| ClassEndpoint
+    MapView -->|GET District Coverage| ClassCoverageEndpoint
+    SpatialView -->|POST Coordinates| SpatialEndpoint
+    SpatialView -->|GET Districts| SpatialDistrictsEndpoint
+    RouteView -->|POST Start & Target Nodes| RouteEndpoint
 
-    %% API to Services
-    RegEndpoint --> RegService
+    %% API to Service Connections
+    RegPredictEndpoint --> RegService
+    RegWellsEndpoint --> RegService
     ClassEndpoint --> ClassService
+    ClassCoverageEndpoint --> ClassService
     SpatialEndpoint --> SpatialService
+    SpatialDistrictsEndpoint --> SpatialService
     RouteEndpoint --> RouteService
 
-    %% Services to Data/Artifacts
+    %% Service to Data/Model Connections
     RegService --> RegModel
     RegService --> RegData
     ClassService --> ClassModel
@@ -307,10 +348,61 @@ flowchart TD
     RouteService --> GraphCache
 ```
 
-### Architectural Highlights
-- **Pre-Cached Lifespan Initialization**: Models, tabular indices, and the 170k-node graph cache load into memory once at FastAPI startup, guaranteeing deterministic sub-15ms response times for prediction and spatial queries.
-- **Strict Domain Boundary Validation**: Routing is strictly bounded to the directed Pune road network graph, returning informative 404/422 status codes for nodes outside district boundaries.
-- **Strict Data Integrity Safeguards**: The regression service suppresses actual historical measurements and error metrics whenever an arbitrary or scenario date lacks an actual monitoring record.
+---
+
+<a id="model-results-and-benchmarks"></a>
+## 📈 Model Results & Benchmarks
+
+All metrics and evaluation benchmarks are transcribed directly from project audit logs and reports:
+
+### 1. Groundwater Level Prediction (Module 1 — Ragini Telange)
+
+Models were evaluated using **5-Fold TimeSeriesSplit Cross-Validation** (strictly expanding chronological folds to prevent temporal data leakage) on 65,738 chronologically aligned records (2021–2025). The holdout test evaluation was performed on 2024–2025 observations:
+
+| Model | Holdout MAE (m) | Holdout RMSE (m) | Holdout $R^2$ | CV MAE (m) | CV RMSE (m) | CV $R^2$ | Train Time (s) | Validation Outcome |
+|:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---|
+| **1. Baseline (Persistence)** | 2.4870 | 3.5165 | 0.2579 | 2.7726 | 3.5820 | 0.0333 | 0.03 | Benchmark Only |
+| **2. Simple Linear Regression** | 2.3992 | 3.2171 | 0.3789 | 2.7635 | 3.6221 | 0.0043 | 0.08 | Underfitting |
+| **3. Multiple Linear Regression** | 1.3741 | 1.9740 | 0.7661 | 1.9859 | 2.6054 | 0.2332 | 0.72 | Weak CV Generalization |
+| **4. Polynomial Regression (Deg 2)** | 1.2715 | 1.8306 | 0.7989 | 1.7349 | 2.2669 | 0.4743 | 0.65 | Moderate CV Overfitting |
+| **5. Ridge Regression (L2)** | 1.3741 | 1.9740 | 0.7661 | 2.0204 | 2.6331 | 0.2061 | 0.57 | Weak CV Generalization |
+| **6. Lasso Regression (L1)** | 1.3710 | 1.9886 | 0.7627 | 1.4720 | 2.0447 | 0.6402 | 8.44 | High Regularization Bias |
+| **7. KNN Regressor ($k=7$, Weighted)** | **1.3333** | **1.9391** | **0.7743** | **1.3823** | **1.9241** | **0.7070** | **2.24** | **Selected Production Winner (Most Stable Across All CV Folds)** |
+| **8. Decision Tree Regressor** | 1.3831 | 2.1015 | 0.7350 | 1.6341 | 2.3649 | 0.5096 | 2.50 | High Variance |
+| **9. Random Forest Regressor** | 1.2855 | 1.9239 | 0.7779 | 1.5243 | 2.1761 | 0.5408 | 21.40 | Large Model Footprint |
+| **10. XGBoost Regressor** | 1.2462 | 1.8470 | 0.7953 | 1.4930 | 2.1282 | 0.5713 | 3.03 | Lower CV Stability than KNN |
+
+> **Why KNN Regressor was Selected**: While tree ensembles exhibited slightly higher test set $R^2$, the distance-weighted KNN ($k=7$) demonstrated decisively superior stability across all expanding chronological TimeSeriesSplit folds (CV $R^2 = 0.7070$, CV RMSE = $1.9241\text{ m}$), proving that local spatial and hydrological neighbor interpolation minimizes out-of-fold generalization error.
+
+---
+
+### 2. Water Quality Classification (Module 2 — Sakshi)
+
+Models were trained and evaluated on 634 verified CGWB physicochemical samples using a Stratified 80/20 train/test split with 5-Fold Stratified Cross-Validation:
+
+| Model | 5-Fold CV Accuracy (Mean $\pm$ Std) | Test Accuracy | Test Precision | Test Recall (Potable) | Test Recall (Non-Potable) | Test F1 Score | Test Balanced Accuracy |
+|:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| **Dummy Baseline** | $54.43\% \pm 2.69\%$ | 44.88% | 37.74% | 35.09% | 52.86% | 0.3636 | 0.4397 |
+| **K-Nearest Neighbors** | $89.94\% \pm 1.70\%$ | 86.61% | 82.26% | 89.47% | 84.29% | 0.8571 | 0.8688 |
+| **Decision Tree** | $99.21\% \pm 1.58\%$ | 99.21% | 98.28% | 100.0% | 98.57% | 0.9913 | 0.9929 |
+| **Gaussian Naive Bayes** | $76.72\% \pm 3.63\%$ | 73.23% | 62.64% | 100.0% | 51.43% | 0.7703 | 0.7571 |
+| **Random Forest** | $98.22\% \pm 1.71\%$ | 97.64% | 95.00% | 100.0% | 95.71% | 0.9744 | 0.9786 |
+| **XGBoost Classifier** | **$98.81\% \pm 1.46\%$** | **100.0%** | **100.0%** | **100.0%** | **100.0%** | **1.0000** | **1.0000** |
+
+---
+
+### 3. Pune Road Network Pathfinding Benchmarks (Module 4 — Vedangi)
+
+Benchmarked on the 170,253-node directed Pune OpenStreetMap road network across five real test pairs:
+
+| Algorithm | Success Rate | Average Distance (m) | Average Edges (Hops) | Average Expanded Nodes | Average Latency (ms) | Operational Characteristics |
+|:---|:---:|:---:|:---:|:---:|:---:|:---|
+| **A\* Search** | **5/5 (100%)** | **5,088.74 m** | 14.2 | 350.2 | 1.84 ms | **Distance-Optimal**. Consistently produces the shortest true road route. |
+| **Bidirectional Search** | **5/5 (100%)** | 5,821.52 m | **9.4** | **77.0** | **0.16 ms** | **Low-Expansion Winner**. Simultaneous two-way exploration minimizes search space. |
+| **Breadth First Search (BFS)** | **5/5 (100%)** | 5,821.52 m | **9.4** | 241.8 | 0.23 ms | **Hop-Optimal**. Finds path with minimum road segments (unweighted). |
+| **Greedy Best-First (GBFS)** | **5/5 (100%)** | 5,477.07 m | 14.4 | 19.4 | 0.11 ms | Heuristic-driven; fast but non-optimal. |
+| **IDDFS** | 4/5 (80%) | 5,278.79 m | 7.0 | 1,595.2 | 1.51 ms | Depth-bounded ($d \le 25$). Succeeded on pairs 1–4; pair 5 required $d = 32$. |
+| **Depth First Search (DFS)** | 5/5 (100%) | 1,141,240.03 m | 3,561.0 | 49,401.0 | 57.63 ms | Uninformed baseline; explores circuitous non-optimal trajectories. |
 
 ---
 
@@ -318,7 +410,7 @@ flowchart TD
 ## 📂 Project Structure
 
 ```text
-AquaGuard-AI/
+AquaSetu-AI/
 ├── backend/                             # Production FastAPI Backend Application
 │   ├── app/
 │   │   ├── main.py                     # FastAPI application factory & lifespan startup loader
@@ -326,10 +418,10 @@ AquaGuard-AI/
 │   │   │   └── v1/
 │   │   │       ├── api_router.py       # Central v1 endpoint router mounting all 4 sub-routers
 │   │   │       └── endpoints/
-│   │   │           ├── regression.py   # Ragini: /api/v1/predict/water-level endpoint
-│   │   │           ├── classification.py # Sakshi: /api/v1/classify/water-potability endpoint
-│   │   │           ├── spatial.py      # Vedangi: /api/v1/spatial/nearest-well endpoint
-│   │   │           └── routing.py      # Vedangi: /api/v1/routing/pune pathfinding endpoint
+│   │   │           ├── regression.py   # Module 1: Groundwater Level prediction endpoints
+│   │   │           ├── classification.py # Module 2: Water Quality & District Coverage endpoints
+│   │   │           ├── spatial.py      # Module 3: Nearest Well Spatial Search endpoints
+│   │   │           └── routing.py      # Module 4: Pune Road Network Routing endpoints
 │   │   ├── core/
 │   │   │   └── config.py               # Pydantic BaseSettings & cross-platform path resolution
 │   │   ├── schemas/                    # Pydantic v2 request & response validation models
@@ -339,7 +431,7 @@ AquaGuard-AI/
 │   │   │   └── routing.py              # Request, response, and SearchAlgorithm enum
 │   │   └── services/                   # Core business and machine learning inference logic
 │   │       ├── regression_service.py   # KNN (k=7) predictor & 65k historical feature lookups
-│   │       ├── classification_service.py # XGBoost classifier & BIS IS 10500:2012 check engine
+│   │       ├── classification_service.py # XGBoost classifier & BIS IS 10500:2012 compliance engine
 │   │       ├── spatial_service.py      # 4,381 well locations index & KDTree Haversine search
 │   │       └── routing_service.py      # 170k-node Pune OSM graph & 6 pathfinding algorithms
 │   ├── cache/
@@ -361,18 +453,24 @@ AquaGuard-AI/
 │   │   ├── assets/                     # Static UI assets and banners
 │   │   │   └── hero.png                # Hero dashboard illustration
 │   │   ├── components/                 # Reusable React UI components
+│   │   │   ├── Header.tsx              # Top header bar with quick navigation & mobile trigger
+│   │   │   ├── MaharashtraMap.tsx      # Interactive 33-district Maharashtra SVG GIS map
 │   │   │   ├── MapHelper.ts            # Leaflet custom SVG marker pin factories
-│   │   │   └── Navbar.tsx              # Top navigation bar with active tab indicators
-│   │   ├── pages/                      # Top-level application viewports
-│   │   │   ├── DashboardOverview.tsx   # System KPI metric cards & module cards
-│   │   │   ├── RegressionPage.tsx      # Groundwater table prediction (Historical & Scenario)
-│   │   │   ├── ClassificationPage.tsx  # Water potability testing & BIS compliance panel
-│   │   │   ├── SpatialSearchPage.tsx   # Statewide 33-district nearest-well interactive map
-│   │   │   └── RoutingPage.tsx         # Pune directed road network 6-algorithm pathfinding
+│   │   │   ├── Navbar.tsx              # Navigation bar with active tab indicators
+│   │   │   └── Sidebar.tsx             # Collapsible environmental left sidebar
+│   │   ├── pages/                      # 8 Top-level application viewports
+│   │   │   ├── AboutPage.tsx           # Technical architecture and data integrity statements
+│   │   │   ├── ClassificationPage.tsx  # 11-ion water potability testing & BIS compliance panel
+│   │   │   ├── DashboardOverview.tsx   # System KPI metric cards & module overview cards
+│   │   │   ├── MapIntelligencePage.tsx # Maharashtra statewide GIS potability map
+│   │   │   ├── RegressionPage.tsx      # Groundwater prediction (Historical & Scenario modes)
+│   │   │   ├── ReportsPage.tsx         # 4 State water resource audit reports
+│   │   │   ├── RoutingPage.tsx         # Pune directed road network 6-algorithm pathfinding
+│   │   │   └── SpatialSearchPage.tsx   # Statewide 33-district nearest-well interactive map
 │   │   ├── services/
 │   │   │   └── api.ts                  # Typed client service communicating with backend
 │   │   ├── App.css                     # Universal layout and styling overrides
-│   │   ├── App.tsx                     # Main application layout, header, view router & footer
+│   │   ├── App.tsx                     # Main layout, view router & footer
 │   │   ├── index.css                   # Tailwind CSS v4 directives & root theme variables
 │   │   └── main.tsx                    # React DOM entry point
 │   ├── index.html                      # HTML5 application shell
@@ -386,10 +484,13 @@ AquaGuard-AI/
 │   │       ├── clean_data/             # Cleaned historical groundwater and rainfall datasets
 │   │       ├── models/                 # Serialized joblib pipelines (Exp A & Exp B KNN/XGB)
 │   │       ├── notebooks/              # Jupyter research and modeling notebooks
+│   │       ├── plots/                  # Diagnostic time-series, boxplots, and scatter charts
 │   │       └── README.md               # Ragini's experimental methodology & CV evaluation audit
 │   ├── sakshi_classification/          # Module 2: Water Quality Classification research
 │   │   └── project_aiml/
+│   │       ├── data/                   # Raw CGWB chemical datasets & simulated test sets
 │   │       ├── models/                 # Serialized water_quality_model.pkl artifact
+│   │       ├── notebooks/              # Jupyter water quality research notebooks
 │   │       ├── reports/                # Model comparison and BIS evaluation CSV summaries
 │   │       └── src/                    # Feature extraction and training pipelines
 │   ├── vedangi_geographical_search/    # Modules 3 & 4: Spatial Search & Routing research
@@ -402,6 +503,7 @@ AquaGuard-AI/
 │   └── test_modules.py                 # Automated verification test script across all modules
 │
 ├── .gitattributes                      # Git LFS & line ending attributes
+├── .gitignore                          # Git ignored patterns
 └── README.md                           # Master project documentation
 ```
 
@@ -410,13 +512,12 @@ AquaGuard-AI/
 <a id="installation-and-setup"></a>
 ## 💻 Installation and Setup
 
-Follow these beginner-friendly Windows PowerShell instructions to set up and run AquaGuard AI on your local machine.
+Follow these exact local setup instructions for Windows PowerShell:
 
 ### Prerequisites
-Before starting, ensure you have the following installed:
-- **Python**: Version **3.10.x** or **3.11.x** (64-bit) — *Required for scikit-learn 1.6.1 model unpickling*
-- **Node.js**: Version **18.0.0+** or **20.x+** (with `npm`) — *Required for the React 19 frontend*
-- **Git**: [https://git-scm.com/](https://git-scm.com/)
+- **Python**: Version **3.10.x** or **3.11.x** (64-bit recommended; *ensures serialization compatibility with scikit-learn 1.6.1 model artifacts*)
+- **Node.js**: Version **18.x+** or **20.x+** (with `npm`)
+- **Git**: Installed and configured
 
 ---
 
@@ -425,15 +526,15 @@ Before starting, ensure you have the following installed:
 Open a **Windows PowerShell** terminal:
 
 ```powershell
-git clone https://github.com/Ragini-telange/AquaGuard-AI.git
-cd AquaGuard-AI
+git clone https://github.com/Ragini-telange/AquaGuard-AI.git AquaSetu-AI
+cd AquaSetu-AI
 ```
 
 ---
 
 ### Step 2: Backend Setup & Launch
 
-1. Navigate to the `backend` folder:
+1. Navigate to the backend directory:
    ```powershell
    cd backend
    ```
@@ -445,107 +546,113 @@ cd AquaGuard-AI
 
 3. Activate the virtual environment:
    ```powershell
-   # Windows PowerShell
    .\.venv\Scripts\Activate.ps1
-
-   # If script execution is restricted on Windows, enable it for this session:
+   # If execution policy blocks script execution:
    # Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
    ```
 
-4. Install the required backend dependencies:
+4. Install the pinned backend dependencies:
    ```powershell
    pip install -r requirements.txt
    ```
 
-5. *(Optional)* Verify or customize your environment configuration:
+5. Configure backend environment variables:
    ```powershell
    Copy-Item .env.example .env
    ```
-   *The default `.env.example` paths automatically resolve to the project root.*
+   *The default paths in `.env.example` automatically resolve relative to the repository root.*
 
 6. Start the FastAPI backend server:
    ```powershell
    python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
    ```
 
-*You should see output confirming that all four domain services have initialized and the server is listening at `http://127.0.0.1:8000`.*
+*Upon startup, the lifespan loader initializes all four domain services and loads the pre-cached graph in ~7.0 seconds. The backend will be accessible at `http://127.0.0.1:8000`.*
 
 ---
 
 ### Step 3: Frontend Setup & Launch
 
-Open a **second PowerShell terminal** (keep the backend server running in the first terminal):
+Open a **second Windows PowerShell terminal** (keep the backend server running in the first terminal):
 
-1. Navigate to the `frontend` folder from the project root:
+1. Navigate to the frontend directory:
    ```powershell
-   cd AquaGuard-AI\frontend
+   cd AquaSetu-AI\frontend
    ```
 
-2. Install npm dependencies:
+2. Install frontend dependencies:
    ```powershell
    npm install
    ```
 
-3. Start the Vite development server:
+3. *(Optional)* Configure the backend API URL:
+   By default, `frontend/src/services/api.ts` connects to `http://localhost:8000`. To customize, create a `.env` file in the `frontend` folder:
+   ```env
+   VITE_API_BASE_URL=http://localhost:8000
+   ```
+
+4. Start the Vite development server:
    ```powershell
    npm run dev
    ```
 
-*The Vite server will launch and display the local access URL, typically `http://localhost:5173`.*
+*The Vite server will launch and display the local URL, typically `http://localhost:5173`.*
 
 ---
 
-### Step 4: Access the Application
+### Step 4: Open Application and Documentation
 
-Open your web browser and access the services:
+Open your browser and navigate to:
 
-| Service | URL | Description |
+| Interface | URL | Purpose |
 |:---|:---|:---|
-| **Web Dashboard** | [http://localhost:5173](http://localhost:5173) | Interactive React 19 single-page application |
-| **Backend Root** | [http://localhost:8000](http://localhost:8000) | Root service status and version information |
-| **Interactive API Docs** | [http://localhost:8000/docs](http://localhost:8000/docs) | Interactive Swagger UI testing interface |
-| **Alternative API Docs** | [http://localhost:8000/redoc](http://localhost:8000/redoc) | ReDoc structured OpenAPI reference |
-| **Health Check** | [http://localhost:8000/api/v1/health](http://localhost:8000/api/v1/health) | Real-time status of all four domain services |
-
-> [!NOTE]
-> The backend server and frontend development server must run concurrently in separate terminals for full platform functionality.
+| **AquaSetu AI Web Interface** | [http://localhost:5173](http://localhost:5173) | Interactive React 19 single-page dashboard |
+| **Interactive API Documentation** | [http://localhost:8000/docs](http://localhost:8000/docs) | Interactive Swagger UI testing console |
+| **Structured OpenAPI Reference** | [http://localhost:8000/redoc](http://localhost:8000/redoc) | ReDoc structured API reference |
+| **System Health Endpoint** | [http://localhost:8000/api/v1/health](http://localhost:8000/api/v1/health) | Live JSON health check for all 4 services |
 
 ---
 
 ### Step 5: (Optional) Run Integration Tests
 
-Verify that all four machine learning models, spatial search trees, and road routing graphs function correctly:
+Verify that all four machine learning models, spatial search trees, and road routing algorithms execute properly:
 
 ```powershell
-cd AquaGuard-AI\backend
+cd AquaSetu-AI\backend
 pytest tests/test_api_endpoints.py -v
 ```
-
-All integration tests execute against real project artifacts without mock fallbacks.
 
 ---
 
 <a id="api-documentation"></a>
 ## 📡 API Documentation
 
-AquaGuard AI exposes a versioned RESTful API under `/api/v1`.
+AquaSetu AI exposes a fully documented, versioned RESTful API under `/api/v1`.
 
-### Endpoints Overview
+### Endpoints Summary
 
-| Method | Endpoint | Module Owner | Description | Key Parameters |
-|:---:|:---|:---:|:---|:---|
-| `GET` | `/` | System | Service discovery and status | None |
-| `GET` | `/api/v1/health` | System | Health check for all 4 services | None |
-| `POST` | `/api/v1/predict/water-level` | **Ragini** | Groundwater depth prediction in $\text{m bgl}$ | `mode`, `well_id`, `prediction_date` OR scenario features (`lag_1`, `rain_prior_30d`, etc.) |
-| `POST` | `/api/v1/classify/water-potability` | **Sakshi** | Water potability classification & BIS IS 10500 check | `pH`, `Electrical_Conductivity`, `TDS` (optional), `Total_Hardness`, `Calcium`, `Magnesium`, `Chloride`, `Sulphate`, `Iron`, `Bicarbonate`, `Sodium` |
-| `POST` | `/api/v1/spatial/nearest-well` | **Vedangi** | 2D $k\text{-d Tree}$ nearest well spatial search | `latitude`, `longitude`, `max_results`, `filter_district` (optional) |
-| `POST` | `/api/v1/routing/pune` | **Vedangi** | Directed road network routing (6 algorithms) | `start_node_id`, `target_node_id`, `algorithm`, `max_depth` (for IDDFS) |
+| Method | Endpoint | Module Owner | Purpose | Key Inputs | Expected Response Summary |
+|:---:|:---|:---:|:---|:---|:---|
+| `GET` | `/` | System | Service discovery and status | None | JSON with app name, status (`"online"`), and version |
+| `GET` | `/api/v1/health` | System | Live diagnostic health check | None | JSON with status (`"healthy"`) and boolean status for all 4 services |
+| `POST` | `/api/v1/predict/water-level` | **Ragini** | Predict groundwater depth in $\text{m BGL}$ | `mode` (`"historical_lookup"` or `"custom_scenario"`), `well_id`, `prediction_date`, OR 16 scenario features | Predicted depth ($\text{m BGL}$), well depth, effective water column ($\text{m}$), historical actual, error |
+| `GET` | `/api/v1/regression/wells` | **Ragini** | List CGWB monitoring wells | `district` (optional), `limit` (optional) | Array of wells with coordinates, block, village, and depth |
+| `GET` | `/api/v1/regression/wells/{well_id}` | **Ragini** | Get well details & historical series | `well_id` (path parameter) | Well metadata and quarterly historical observation list |
+| `GET` | `/api/v1/regression/districts` | **Ragini** | List districts in regression repository | None | Alphabetical list of unique Maharashtra district names |
+| `POST` | `/api/v1/classify/water-potability` | **Sakshi** | Classify water potability & check BIS limits | 11 physicochemical ion concentrations (`pH`, `EC`, `TDS` optional, `Hardness`, etc.) | Potability code ($0/1$), label, class probabilities, itemized BIS limit exceedance list |
+| `GET` | `/api/v1/classification/district-coverage` | **Sakshi** | Statewide 33-district potability coverage | None | 33-district summary with coordinates, tested samples, dominant classification, and verified stations |
+| `POST` | `/api/v1/spatial/nearest-well` | **Vedangi** | Statewide nearest-well spatial search | `latitude`, `longitude`, `max_results` ($1-50$), `filter_district` (optional) | $k$-nearest wells sorted by Haversine distance with Pune road snap node IDs |
+| `GET` | `/api/v1/spatial/locations` | **Vedangi** | List statewide well locations | `district` (optional), `limit` (optional) | Array of 4,381 location records with coordinates and snap details |
+| `GET` | `/api/v1/spatial/districts` | **Vedangi** | List districts in spatial repository | None | Alphabetical list of all 33 Maharashtra districts |
+| `POST` | `/api/v1/routing/pune` | **Vedangi** | Directed road network pathfinding | `start_node_id`, `target_node_id`, `algorithm`, `max_depth` (for IDDFS) | Route success, distance ($\text{m}$ and $\text{km}$), edge count, expanded nodes, latency, geometry polyline |
 
-### Sample API Request & Response
+---
+
+### Sample API Requests & Responses
 
 #### 1. Predict Groundwater Level (`POST /api/v1/predict/water-level`)
 
-**Request Payload:**
+**Request Payload (Historical Lookup Mode):**
 ```json
 {
   "mode": "historical_lookup",
@@ -581,7 +688,7 @@ AquaGuard AI exposes a versioned RESTful API under `/api/v1`.
     "test_r2": 0.7766,
     "test_mae_m": 1.3247,
     "test_rmse_m": 1.9295,
-    "cv_r2_mean": 0.7110,
+    "cv_r2_mean": 0.711,
     "cv_rmse_mean_m": 1.9066,
     "selection_basis": "Decisive Winner across all TimeSeriesSplit Cross-Validation Metrics"
   }
@@ -590,7 +697,7 @@ AquaGuard AI exposes a versioned RESTful API under `/api/v1`.
 
 #### 2. Classify Water Potability (`POST /api/v1/classify/water-potability`)
 
-**Request Payload:**
+**Request Payload (TDS Omitted to trigger $0.64 \times \text{EC}$ fallback):**
 ```json
 {
   "pH": 7.2,
@@ -621,54 +728,145 @@ AquaGuard AI exposes a versioned RESTful API under `/api/v1`.
 }
 ```
 
+#### 3. Spatial Nearest Well Search (`POST /api/v1/spatial/nearest-well`)
+
+**Request Payload:**
+```json
+{
+  "latitude": 18.5204,
+  "longitude": 73.8567,
+  "max_results": 2
+}
+```
+
+**Response Payload:**
+```json
+{
+  "query_coords": {
+    "latitude": 18.5204,
+    "longitude": 73.8567
+  },
+  "total_found": 2,
+  "filter_district": null,
+  "nearest_wells": [
+    {
+      "location_id": 312,
+      "district": "Pune",
+      "block": "HAVELI",
+      "village": "Shivajinagar",
+      "latitude": 18.5312,
+      "longitude": 73.8445,
+      "distance_km": 1.74,
+      "well_ids": ["W183100073510001"],
+      "num_wells": 1,
+      "pune_road_node_id": 2542090919,
+      "snap_distance_m": 42.15
+    }
+  ],
+  "coverage_note": "Statewide spatial nearest-neighbor search across all 33 Maharashtra districts (4,381 well locations)."
+}
+```
+
+#### 4. Directed Road Routing (`POST /api/v1/routing/pune`)
+
+**Request Payload:**
+```json
+{
+  "start_node_id": 12788595845,
+  "target_node_id": 12788595830,
+  "algorithm": "A*"
+}
+```
+
+**Response Payload:**
+```json
+{
+  "success": true,
+  "algorithm": "A*",
+  "start_node_id": 12788595845,
+  "target_node_id": 12788595830,
+  "total_distance_m": 227.06,
+  "total_distance_km": 0.227,
+  "edge_count": 5,
+  "expanded_nodes": 12,
+  "execution_time_ms": 0.04,
+  "route_node_ids": [12788595845, 12788595840, 12788595835, 12788595832, 12788595831, 12788595830],
+  "route_geometry": [
+    [17.981245, 74.912340],
+    [17.981410, 74.912480],
+    [17.981550, 74.912620],
+    [17.981700, 74.912750],
+    [17.981820, 74.912880],
+    [17.981950, 74.913010]
+  ],
+  "error_message": null,
+  "network_scope": "Strictly Pune District Road Network (170,253 nodes). Routing outside Pune is not supported."
+}
+```
+
 ---
 
 <a id="screenshots"></a>
 ## 📸 Screenshots
 
-<!--
-To add screenshots:
-1. Create a folder named "assets/screenshots/" in the project root.
-2. Save your screenshots with the filenames listed below.
-3. Uncomment the image links to display them on GitHub.
--->
+> [!NOTE]
+> Application UI screenshots are currently being curated for documentation. Capture the live browser viewports from [http://localhost:5173](http://localhost:5173) and place the `.png` files in `assets/screenshots/` using the exact relative paths below.
 
-### 🖥️ Platform Showcase
-
-| View | Screenshot |
-|:---|:---:|
-| **Dashboard / Landing Page** | <!-- ![Dashboard](assets/screenshots/01-dashboard.png) --> *[Screenshot Placeholder: Dashboard with KPI metrics & system overview]* |
-| **Groundwater Level Prediction** | <!-- ![Regression View](assets/screenshots/02-regression.png) --> *[Screenshot Placeholder: Historical well lookup & scenario prediction with water column metric]* |
-| **Water Quality Classification** | <!-- ![Classification View](assets/screenshots/03-classification.png) --> *[Screenshot Placeholder: 11 physicochemical parameter inputs, potability verdict & BIS IS 10500 limit check]* |
-| **Nearest Well Spatial Search** | <!-- ![Spatial Search View](assets/screenshots/04-spatial.png) --> *[Screenshot Placeholder: Leaflet map showing nearest wells across 33 Maharashtra districts]* |
-| **Pune Road Network Routing** | <!-- ![Routing View](assets/screenshots/05-routing.png) --> *[Screenshot Placeholder: Pune directed road network routing with polyline path & 6-algorithm selector]* |
-| **Results & Visualizations** | <!-- ![Visualizations View](assets/screenshots/06-results.png) --> *[Screenshot Placeholder: Detailed feature analysis & comparison summaries]* |
-
----
-
-<a id="contributors"></a>
-## 👥 Contributors
-
-AquaGuard AI is developed by a dedicated computer engineering research team:
-
-| Contributor | Role & Domain Ownership | Core Technical Responsibilities |
+| Viewport | Relative Path Placeholder | Description |
 |:---|:---|:---|
-| **Ragini Telange**<br />([@Ragini-telange](https://github.com/Ragini-telange)) | **Module 1 Lead**<br />*Groundwater Level Regression & System Architecture* | • Curated and cleaned 631,973 CGWB monitoring records and 121,904 rainfall records.<br />• Designed strict past-only feature engineering (lags, rolling stats, cyclic months, antecedent rain).<br />• Evaluated 10 regression models across expanding-window TimeSeriesSplit folds.<br />• Engineered the production distance-weighted KNN ($k=7$) pipeline ($R^2 = 0.7766$, $\text{RMSE} = 1.9295\text{ m}$).<br />• Developed the full-stack FastAPI backend architecture and React integration. |
-| **Sakshi** | **Module 2 Lead**<br />*Water Quality Classification* | • Curated physicochemical water chemistry datasets with 11 parameters.<br />• Trained and evaluated gradient boosted trees (XGBoost) for potability classification.<br />• Integrated BIS IS 10500:2012 compliance auditing for acceptable limits.<br />• Engineered the automatic domain fallback equation ($\text{TDS} = 0.64 \times \text{EC}$). |
-| **Vedangi** | **Modules 3 & 4 Lead**<br />*Geographical Search & Road Routing* | • Curated 4,381 well coordinate sites across 33 Maharashtra districts.<br />• Built the 2D $k\text{-d Tree}$ spatial search engine with Haversine spherical distance calculation.<br />• Processed the directed OpenStreetMap road network of Pune District (170k nodes, 409k edges).<br />• Implemented and benchmarked 6 graph search algorithms (A\*, Bidirectional, BFS, GBFS, IDDFS, DFS).<br />• Snapped well locations to road network nodes for logistics and tanker routing. |
+| **Executive Dashboard** | `assets/screenshots/01-dashboard.png` | Comprehensive overview showing system KPI cards (65,738 records, 3,737 wells), quick action navigation, and backend health status. |
+| **Maharashtra Map Intelligence** | `assets/screenshots/02-map-intelligence.png` | Interactive 33-district Maharashtra SVG choropleth map showing potability breakdown and verified monitoring stations. |
+| **Groundwater Regression View** | `assets/screenshots/03-regression.png` | Historical well lookup and custom scenario simulation panels with effective water column metric and 16-feature inspection. |
+| **Water Quality Testing View** | `assets/screenshots/04-classification.png` | 11 physicochemical ion input fields, potability verdict badge, class probability gauge, and itemized BIS IS 10500:2012 limit exceedance table. |
+| **Statewide Spatial Search View** | `assets/screenshots/05-spatial.png` | Leaflet map viewport displaying nearest candidate wells across 33 districts with Haversine distance and Pune road snap node IDs. |
+| **Pune Road Network Routing View** | `assets/screenshots/06-routing.png` | Directed road pathfinding on the 170k-node Pune network showing rendered blue route polyline, start/target pins, and algorithm comparison metrics. |
 
 ---
 
-<a id="future-scope"></a>
-## 🔮 Future Scope (Planned Enhancements)
+<a id="deployment-status"></a>
+## 🌐 Deployment Status
 
-The following capabilities are planned for upcoming phases of AquaGuard AI:
-- [ ] **Real-Time IoT Telemetry Ingestion**: Automated ingestion from automated digital water level recorders (DWLR) and solar-powered telemetry sensors across Maharashtra.
-- [ ] **Statewide Road Graph Expansion**: Scaling the directed road network cache beyond Pune District to encompass all 36 administrative districts of Maharashtra.
-- [ ] **Deep Learning Sequence Modeling**: Benchmarking LSTM, GRU, and Temporal Fusion Transformers (TFT) for multi-year aquifer recharge and climate shift forecasting.
-- [ ] **Automated GIS Hydrogeological Contours**: Generating live Voronoi diagrams and kriging interpolation heatmaps for visual aquifer depletion zones.
-- [ ] **Progressive Web App (PWA) with Offline Caching**: Enabling offline field data collection for hydrogeologists and groundwater survey teams in rural areas with intermittent connectivity.
-- [ ] **Multi-Stop Vehicle Routing Optimization**: Extending point-to-point routing into capacitated vehicle routing (CVRP) for multi-village emergency water tanker dispatch.
+- **Current Status**: **Fully Developed & Verified Locally**.
+- **Live URL**: There is currently **no public live website URL** deployed. The platform runs entirely on local development environments (`localhost:8000` for backend, `localhost:5173` for frontend).
+- **Intended Production Deployment Arrangement**:
+  - **Frontend Client**: Designed for zero-configuration static edge deployment on **Vercel** or Netlify with `VITE_API_BASE_URL` pointing to the cloud backend.
+  - **Backend API**: Intended for containerized cloud deployment on **Google Cloud Run**, AWS EC2, or Render using a Docker container with:
+    - Multi-stage Python 3.10 / 3.11 image.
+    - Persistent volume or cloud storage mounting for model artifacts and the 10.17 MB compressed binary graph cache (`pune_road_network_cached.joblib`).
+    - Configured CORS whitelist origins in `.env` matching the production Vercel frontend domain.
+
+---
+
+<a id="team-contributions"></a>
+## 👥 Team Contributions
+
+AquaSetu AI was engineered by a three-member research team:
+
+| Contributor | Domain Ownership | Core Technical Contributions |
+|:---|:---|:---|
+| **Ragini Telange**<br />([@Ragini-telange](https://github.com/Ragini-telange)) | **Module 1 Lead**<br />*Groundwater Level Prediction & Full-Stack System Architecture* | • Curated and cleaned 631,973 CGWB monitoring records (1970–2025) and 121,904 daily rainfall records.<br />• Designed 16 strict past-only engineered features (autoregressive lags $t-1, t-2, t-4$, rolling stats, cyclical month encoding, and 30d/60d/90d/180d antecedent rainfall accumulators).<br />• Evaluated 10 regression models across 5 expanding-window TimeSeriesSplit cross-validation folds.<br />• Engineered the production distance-weighted KNN ($k=7$) pipeline ($R^2 = 0.7766$, $\text{RMSE} = 1.9295\text{ m}$).<br />• Built the full-stack FastAPI asynchronous backend architecture, CORS configuration, Pydantic schemas, and React 19 UI integration. |
+| **Sakshi** | **Module 2 Lead**<br />*Water Quality Potability Classification* | • Curated physicochemical water quality datasets spanning 11 ion parameters.<br />• Trained and tuned gradient boosted decision trees (XGBoost) achieving $98.81\% \pm 1.46\%$ 5-fold CV accuracy and $100\%$ test accuracy.<br />• Integrated automated compliance auditing against Bureau of Indian Standards (BIS IS 10500:2012) acceptable drinking limits.<br />• Engineered the domain-specific conversion fallback equation ($\text{TDS} = 0.64 \times \text{EC}$). |
+| **Vedangi** | **Modules 3 & 4 Lead**<br />*Geographical Search & Road Routing Optimization* | • Curated 4,381 verified groundwater well locations across all 33 Maharashtra districts.<br />• Constructed the 2D $k\text{-d Tree}$ spatial search engine with spherical Haversine distance calculations ($< 1\text{ ms}$ retrieval).<br />• Processed the directed OpenStreetMap road network of Pune District (170,253 nodes, 409,399 edges).<br />• Implemented and benchmarked six graph pathfinding algorithms (A\*, Bidirectional, BFS, Greedy Best-First, IDDFS, DFS).<br />• Pre-snapped 252 Pune well sites to road network nodes and generated the 10.17 MB compressed binary graph cache. |
+
+---
+
+<a id="limitations-and-future-scope"></a>
+## ⚠️ Limitations & Future Scope
+
+### Realistic Limitations
+1. **Historical Data Dependency**: Machine learning predictions are contingent on the accuracy, reporting frequency, and spatial coverage of Central Ground Water Board (CGWB) monitoring records.
+2. **Antecedent Rainfall Timeframe**: Merged rainfall feature engineering is anchored to the 2021–2025 daily rainfall dataset. Predictions outside this window rely on user-provided scenario rainfall accumulators.
+3. **Groundwater Depth vs. Water Volume**: The regression model forecasts **depth to the water table ($\text{m BGL}$)**. It does not measure total aquifer volume, hydrogeological storativity, or guaranteed borehole water discharge.
+4. **Physicochemical vs. Microbiological Potability**: The classification engine evaluates 11 inorganic physicochemical parameters against BIS IS 10500:2012. It does not replace microbiological, virological, or toxic heavy-metal laboratory assays.
+5. **Geographic Routing Scope**: Directed road network pathfinding is currently bounded strictly to Pune District (170,253 nodes). Routing outside Pune District returns standard HTTP 404/422 responses.
+
+### Planned Future Enhancements
+- [ ] **Real-Time IoT Telemetry Integration**: Ingesting automated telemetry from Digital Water Level Recorders (DWLR) installed across Maharashtra.
+- [ ] **Statewide Road Graph Caching**: Expanding the OpenStreetMap directed road graph cache from Pune District to encompass all 36 administrative districts of Maharashtra.
+- [ ] **Deep Sequence Modeling**: Benchmarking Long Short-Term Memory (LSTM) and Temporal Fusion Transformers (TFT) for multi-year aquifer drought forecasting.
+- [ ] **Hydrogeological Kriging Contours**: Generating live GIS spatial heatmaps and 2D Voronoi polygons of aquifer depletion zones across rural talukas.
+- [ ] **Progressive Web App (PWA) with Offline Caching**: Enabling offline field data entry for groundwater survey officers in rural areas with low network connectivity.
+- [ ] **Capacitated Vehicle Routing (CVRP)**: Extending point-to-point road routing into multi-stop fleet optimization for emergency water tanker dispatch.
 
 ---
 
@@ -681,6 +879,6 @@ This project is developed as an academic and engineering research initiative. It
 
 ---
 
-<sub>Built with 💧 and precision by **Ragini Telange**, **Sakshi**, and **Vedangi** for sustainable water resource management.</sub>
+<sub>Developed by **Ragini Telange**, **Sakshi**, and **Vedangi** &bull; AquaSetu AI Platform.</sub>
 
 </div>
