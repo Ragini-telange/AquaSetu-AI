@@ -26,10 +26,11 @@ An integrated geospatial intelligence and machine learning platform engineered t
 
 ---
 
+ 
 </div>
 
 <a id="quick-links"></a>
-## 📌 Quick Links
+## 📌  Quick Links
 
 - **Repository**: [https://github.com/Ragini-telange/AquaGuard-AI.git](https://github.com/Ragini-telange/AquaGuard-AI.git)
 - **Interactive API Documentation (Swagger UI)**: [http://localhost:8000/docs](http://localhost:8000/docs)
